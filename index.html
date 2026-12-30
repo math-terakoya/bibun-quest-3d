@@ -623,7 +623,7 @@ const COL=[[.3,.7,.9],[.95,.8,.3],[.9,.4,.6],[.5,.6,.95],[.35,.8,.5],[.75,.5,.95
 // 敵の 種類＝問いの 種類
 const K={};Object.keys(NAMES).forEach((m,i)=>{K[m]={n:NAMES[m],col:COL[i%8],gen:(boss,first)=>mkP(m,first,boss)}});
 // 章だて：ザコ2体 → ボス。ザコは ★の 数で 入れかわる。章を クリアすると ★1つ（★3まで）。全部 ★3で さいごの 章。そのあと むげん
-const CH=[0,{t:'平均変化率',z:[['hShiki','hVal'],['hTen','hShiki'],['hVal','hH']],b:['hShiki','hVal','hTen'],n:'ヘンカオウ'},
+const CH=[0,{t:'平均変化率',z:[['hTen','hShiki'],['hShiki','hVal'],['hVal','hH']],b:['hTen','hShiki','hVal'],n:'ヘンカオウ'},
  {t:'微分係数',z:[['kLim','kImi'],['kKigo','kLim'],['kImi','kNamae']],b:['kLim','kImi','kKigo'],n:'ケイスウオウ'},
  {t:'xⁿ の 微分',z:[['bDan','bPow'],['bOne','bPow'],['bDan','bGyaku']],b:['bDan','bPow','bOne'],n:'ベキオウ'},
  {t:'定数倍と 和',z:[['wConst','wLin'],['wCoef','wLast'],['wCoef','wNeg']],b:['wLin','wCoef','wLast'],n:'ワノオウ'},
