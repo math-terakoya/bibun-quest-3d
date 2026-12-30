@@ -191,7 +191,7 @@ function figure(T){
  // 高さの 棒
  if(f.bar){const a=G(0,f.bar[0])[1],b=G(0,f.bar[1])[1],X=HW+.3;seg([X,a,0],[X,b,0],.06,[.3,.85,.4],1);for(const y of[a,b])seg([X-.12,y,0],[X+.12,y,0],.03,[.3,.85,.4],1)}
  // おせる 点と、えらんだ 点
- (f.cand||[]).forEach(q=>{if(sd&&!inD(q[0]))return;dot(G(q[0],q[1]),.07,[1,1,1.1])});
+ (f.cand||[]).forEach(q=>{if(sd&&!inD(q[0]))return;dot(G(q[0],q[1]),.1,[1,1,1.1])});
  for(const k of [].concat(f.sel??[]))dot(G(...f.cand[k]),.12,YE);
  for(const m of f.marks||[]){const p=G(m.x,m.y);if(m.open){dot(p,.13,W);dot([p[0],p[1],p[2]+.09],.085,[.08,.1,.28])}else dot(p,m.r||.1,m.c||[.96,.96,1.05]);if(m.lab)lab(m.lab,p,m.u||[0,1,0],m.lc||'#fff',{sz:[0,0,1]})}
 }
@@ -594,7 +594,9 @@ const sub=q=>tang(q.n===1?[q.k/2,0,0]:[q.k/3,0,0,0],q.a);
 // 問題の 形ごとの 図
 const FG={
 hShiki:hei,hVal:hei,
-hTen:q=>{const c=FNC[q.fi],cand=shuf([[q.a,q.p],[q.b,q.q],[q.a,0],[q.b,0],[0,q.p],[0,q.q]]);return{bt:[q.b,q.q],cand,fig:{...wf(c,0,q.b),cand,tx:[q.a,q.b],ty:[q.p,q.q]},demo(){Scene.fig({tap:[],sel:[],cand:null,ty:null,sec:[q.a,q.b],marks:[{x:q.a,y:q.p,c:YE,r:.12,lab:pt(q.a,q.p),u:[1,-.4,0]},{x:q.b,y:q.q,c:YE,r:.12,lab:pt(q.b,q.q),u:[-1,.4,0]}]})}}},
+hTen:q=>{const c=FNC[q.fi],X=Math.max(q.b+1,4),xs=[...Array(X+1)].map((_,i)=>i),cand=xs.map(x=>[x,pv(c,x)]);
+ // おせる 点は、グラフの 上の x＝0，1，2，… の 点 全部（先生 12-30「2点しかボタンないから意味あるか」→ 軸の 上の 点を やめた）
+ return{bt:[q.b,q.q],cand,fig:{...wf(c,0,X),cand,tx:xs.slice(1)},demo(){Scene.fig({tap:[],sel:[],cand:null,tx:[q.a,q.b],ty:[q.p,q.q],sec:[q.a,q.b],marks:[{x:q.a,y:q.p,c:YE,r:.12,lab:pt(q.a,q.p),u:[1,-.4,0]},{x:q.b,y:q.q,c:YE,r:.12,lab:pt(q.b,q.q),u:[-1,.4,0]}]})}}},
 hH:q=>{const a=q.a,b=a+1.5,c=[1,0,0],L=(x,t,s)=>({x,y:0,lab:t,u:[s,-.8,0]}),tx=[L(a,''+a,-1),L(b,`${a} ＋ <i>h</i>`,1)];return{bt:[b,b*b],fig:{...wf(c,0,b),legs:[a,b],marks:[{x:a,y:a*a},{x:b,y:b*b}],txt:tx},demo(){Scene.fig({txt:[...tx,{x:(a+b)/2,y:a*a,lab:'<i>h</i>',u:[0,-1,0],c:'#ffd75e'}]})}}},
 kLim:lim,kNamae:lim,
 kImi:q=>tang([1,0,0],q.a),kKigo:q=>tang([1,0,0],q.a),
